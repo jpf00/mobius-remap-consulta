@@ -1,8 +1,11 @@
 const crypto = require('node:crypto');
 
-// Chave secreta efêmera de 256 bits gerada na inicialização do servidor
+// Chave secreta de 256 bits (use MOBIUS_SECRET em produção/Vercel)
 const SESSION_SECRET =
-  process.env.MOBIUS_SECRET || crypto.randomBytes(32).toString('hex');
+  process.env.MOBIUS_SECRET ||
+  (process.env.VERCEL
+    ? 'mobius-vercel-default-secret-configure-mobius-secret-env'
+    : crypto.randomBytes(32).toString('hex'));
 
 const TOKEN_TTL_MS = 30 * 60 * 1000; // 30 minutos
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minuto

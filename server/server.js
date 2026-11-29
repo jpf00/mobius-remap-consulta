@@ -15,7 +15,6 @@ const {
 const PORT = Number(process.env.PORT) || 3443;
 const HOST = process.env.HOST || '127.0.0.1';
 const CLIENT_DIR = path.resolve(__dirname, '..', 'client');
-const CATALOGO_PATH = path.resolve(__dirname, '..', 'data', 'catalogo.json');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -26,7 +25,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
 };
 
-const catalogo = JSON.parse(fs.readFileSync(CATALOGO_PATH, 'utf8'));
+const catalogo = require('../data/catalogo.json');
 const iniciadoEm = Date.now();
 
 function enviarJson(res, statusCode, dados) {
@@ -87,7 +86,10 @@ function servirArquivoEstatico(reqPath, res) {
 
 function registrarLog(req, statusCode, infoExtra = '') {
   const hora = new Date().toLocaleTimeString('pt-BR');
-  const tlsProto = req.socket.getProtocol ? req.socket.getProtocol() : 'TLS';
+  const tlsProto =
+    req.socket && typeof req.socket.getProtocol === 'function'
+      ? req.socket.getProtocol()
+      : 'HTTPS';
   const detalhe = infoExtra ? ` | ${infoExtra}` : '';
   console.log(`[${hora}] ${tlsProto} ${req.method} ${req.url} -> ${statusCode}${detalhe}`);
 }
@@ -95,7 +97,11 @@ function registrarLog(req, statusCode, infoExtra = '') {
 function tratarRequisicao(req, res) {
   aplicarHeadersSeguranca(res);
 
-  const ip = req.socket.remoteAddress || 'desconhecido';
+  const forwarded = req.headers['x-forwarded-for'];
+  const ip =
+    (typeof forwarded === 'string' && forwarded.split(',')[0].trim()) ||
+    (req.socket && req.socket.remoteAddress) ||
+    'desconhecido';
   const rate = verificarRateLimit(ip);
   res.setHeader('X-RateLimit-Remaining', String(rate.restante));
 
@@ -137,12 +143,19 @@ function tratarRequisicao(req, res) {
     }
 
     if (rota === '/api/status' && req.method === 'GET') {
-      const cipher = req.socket.getCipher ? req.socket.getCipher() : null;
+      const cipher =
+        req.socket && typeof req.socket.getCipher === 'function'
+          ? req.socket.getCipher()
+          : null;
+      const tlsProtocolo =
+        req.socket && typeof req.socket.getProtocol === 'function'
+          ? req.socket.getProtocol()
+          : 'TLSv1.3 (Vercel Edge)';
       enviarJson(res, 200, {
         servidor: 'Mobius Remap Consulta API',
         status: 'online',
         seguranca: {
-          protocolo: req.socket.getProtocol ? req.socket.getProtocol() : 'TLS',
+          protocolo: tlsProtocolo,
           cifra: cipher ? cipher.name : 'TLS',
           autenticacao: 'Token HMAC-SHA256 (Bearer)',
           dados_sensiveis_expostos: false,
@@ -248,30 +261,34 @@ function tratarRequisicao(req, res) {
   registrarLog(req, 405);
 }
 
-const { key, cert, geradoAgora } = obterCertificadoTLS();
+if (require.main === module) {
+  const { key, cert, geradoAgora } = obterCertificadoTLS();
 
-const server = https.createServer(
-  {
-    key,
-    cert,
-    minVersion: 'TLSv1.2',
-  },
-  tratarRequisicao
-);
-
-server.listen(PORT, HOST, () => {
-  console.log('==============================================================');
-  console.log('  MOBIUS MOTORSPORTS — Servidor de Consulta Técnica (HTTPS)');
-  console.log('==============================================================');
-  console.log(`  URL do Cliente Web : https://${HOST}:${PORT}`);
-  console.log(`  Protocolo          : HTTPS (TLS >= 1.2)`);
-  console.log(`  Autenticação API   : Token assinado HMAC-SHA256`);
-  console.log(
-    `  Certificado X.509  : ${geradoAgora ? 'Gerado automaticamente em certs/' : 'Carregado de certs/'}`
+  const server = https.createServer(
+    {
+      key,
+      cert,
+      minVersion: 'TLSv1.2',
+    },
+    tratarRequisicao
   );
-  console.log(`  Veículos no catálogo: ${catalogo.veiculos.length}`);
-  console.log('--------------------------------------------------------------');
-  console.log('  Obs.: Como o certificado é autoassinado para ambiente local,');
-  console.log('  o navegador exibirá um aviso — clique em Avançado > Prosseguir.');
-  console.log('==============================================================');
-});
+
+  server.listen(PORT, HOST, () => {
+    console.log('==============================================================');
+    console.log('  MOBIUS MOTORSPORTS — Servidor de Consulta Técnica (HTTPS)');
+    console.log('==============================================================');
+    console.log(`  URL do Cliente Web : https://${HOST}:${PORT}`);
+    console.log(`  Protocolo          : HTTPS (TLS >= 1.2)`);
+    console.log(`  Autenticação API   : Token assinado HMAC-SHA256`);
+    console.log(
+      `  Certificado X.509  : ${geradoAgora ? 'Gerado automaticamente em certs/' : 'Carregado de certs/'}`
+    );
+    console.log(`  Veículos no catálogo: ${catalogo.veiculos.length}`);
+    console.log('--------------------------------------------------------------');
+    console.log('  Obs.: Como o certificado é autoassinado para ambiente local,');
+    console.log('  o navegador exibirá um aviso — clique em Avançado > Prosseguir.');
+    console.log('==============================================================');
+  });
+}
+
+module.exports = { tratarRequisicao };

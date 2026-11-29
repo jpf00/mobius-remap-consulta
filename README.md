@@ -78,6 +78,16 @@ mobius-remap-consulta/
 
 ---
 
+## Deploy na Vercel (Opcional)
+
+O projeto também conta com adaptador *serverless* (`api/index.js` e `vercel.json`) para publicação direta na Vercel:
+
+1. Importe o repositório `mobius-remap-consulta` na Vercel.
+2. Em **Settings → Environment Variables**, adicione `MOBIUS_SECRET` com uma string aleatória forte (usada para assinar os tokens HMAC-SHA256).
+3. Faça o deploy — os arquivos estáticos de `client/` são servidos na raiz e as rotas `/api/*` são processadas pela função *serverless* em `api/index.js` sobre HTTPS.
+
+---
+
 ## Principais Endpoints da API
 
 | Método | Rota | Autenticação | Descrição |
