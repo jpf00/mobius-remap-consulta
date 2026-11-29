@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobius Motorsports — Consulta Técnica de Remap</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <div>
+          <span class="brand-name">MOBIUS <span class="accent">MOTORSPORTS</span></span>
+          <span class="brand-sub">Sistema de Consulta Técnica • ECU &amp; TCU</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="veiculos" role="tab" aria-selected="true">
+          Veículos &amp; Ganhos
+        </button>
+        <button class="tab-btn" data-tab="servicos" role="tab" aria-selected="false">
+          Serviços
+        </button>
+        <button class="tab-btn" data-tab="checklist" role="tab" aria-selected="false">
+          Checklist Pré-Remap
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="security-bar" aria-label="Status de comunicação e segurança">
+    <div class="container security-inner">
+      <div class="security-badges">
+        <span class="badge badge-ok" id="badge-status">Conectando ao servidor...</span>
+        <span class="badge" id="badge-tls">Protocolo: --</span>
+        <span class="badge" id="badge-auth">Autenticação: --</span>
+        <span class="badge" id="badge-latency">Latência: --</span>
+      </div>
+      <button class="btn-outline" id="btn-test-401" type="button" title="Envia uma requisição sem token para comprovar o bloqueio de segurança">
+        Testar bloqueio sem token (401)
+      </button>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div id="security-feedback" class="feedback-banner hidden" role="status"></div>
+
+    <!-- ABA 1: VEÍCULOS -->
+    <section id="tab-veiculos" class="tab-panel active">
+      <div class="hero-compact">
+        <h1>Consulta de Compatibilidade e <span class="accent">Ganhos de Remap</span></h1>
+        <p id="instituicao-info">
+          Consulte veículos compatíveis, ganhos estimados de potência (cv) e torque (kgfm), pré-requisitos e tempo médio de serviço.
+        </p>
+      </div>
+
+      <form id="form-filtros" class="filters-bar" autocomplete="off">
+        <div class="field grow">
+          <label for="input-busca">Buscar veículo, motor ou central</label>
+          <input
+            type="text"
+            id="input-busca"
+            placeholder="Ex.: Jetta, Up TSI, HB20, EA888, Bosch..."
+            maxlength="60"
+          />
+        </div>
+
+        <div class="field">
+          <label for="select-marca">Marca</label>
+          <select id="select-marca">
+            <option value="">Todas as marcas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="select-servico">Serviço</label>
+          <select id="select-servico">
+            <option value="">Todos (ECU &amp; TCU)</option>
+            <option value="ECU">Remap ECU</option>
+            <option value="TCU">Remap TCU</option>
+          </select>
+        </div>
+
+        <div class="field field-actions">
+          <button type="submit" class="btn-primary">Consultar</button>
+          <button type="button" id="btn-limpar" class="btn-ghost">Limpar</button>
+        </div>
+      </form>
+
+      <div class="results-header">
+        <span id="contador-resultados">Carregando catálogo...</span>
+      </div>
+
+      <div id="grid-veiculos" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 2: SERVIÇOS -->
+    <section id="tab-servicos" class="tab-panel">
+      <div class="hero-compact">
+        <h1>Nossos <span class="accent">Serviços</span></h1>
+        <p>Soluções de reprogramação e preparação desenvolvidas pela Mobius Motorsports em Goiânia.</p>
+      </div>
+      <div id="grid-servicos" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 3: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="hero-compact">
+        <h1>Checklist <span class="accent">Pré-Remap</span></h1>
+        <p>Recomendações técnicas para garantir segurança e máxima durabilidade antes da reprogramação.</p>
+      </div>
+      <div id="lista-checklist" class="checklist-list"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE FICHA TÉCNICA -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-brand" id="modal-marca"></span>
+          <h2 id="modal-titulo"></h2>
+        </div>
+        <button id="btn-fechar-modal" class="btn-close" type="button" aria-label="Fechar ficha técnica">&times;</button>
+      </div>
+      <div id="modal-corpo" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Mobius Motorsports • Goiânia - GO</span>
+      <span>Projeto Integrador III-A (PUC Goiás) • Arquitetura Cliente-Servidor Segura (HTTPS/TLS + HMAC-SHA256)</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "mobius-remap-consulta",
+  "version": "1.0.0",
+  "description": "Aplicação cliente-servidor segura (HTTPS/TLS + Token HMAC) para consulta de compatibilidade e ganhos de reprogramação ECU/TCU da Mobius Motorsports — Projeto Integrador III-A (PUC Goiás).",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "keywords": [
+    "cliente-servidor",
+    "https",
+    "tls",
+    "seguranca-da-informacao",
+    "mobius-motorsports",
+    "remap-ecu",
+    "projeto-integrador"
+  ],
+  "author": "jpf00",
+  "license": "MIT",
+  "dependencies": {
+    "selfsigned": "^2.4.1"
+  }
+}

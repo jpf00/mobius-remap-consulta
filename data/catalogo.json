@@ -1,0 +1,417 @@
+{
+  "instituicao": {
+    "nome": "Mobius Motorsports",
+    "cidade": "Goiânia - GO",
+    "especialidade": "Reprogramação de ECU & TCU de alta performance (Master em Magicflex)",
+    "horario_atendimento": "Segunda a Sexta, 08h às 18h | Sábado, 08h às 12h (sob agendamento)"
+  },
+  "servicos": [
+    {
+      "id": "remap-ecu",
+      "nome": "Remap de ECU",
+      "resumo": "Reprogramação da central de injeção eletrônica para aumento seguro de potência e torque, mantendo a confiabilidade do motor.",
+      "beneficios": [
+        "Aumento real de potência (cv) e torque (kgfm)",
+        "Melhor resposta do acelerador (redução de lag)",
+        "Otimização do consumo em velocidade de cruzeiro",
+        "Validação com leitura de parâmetros e dinamômetro (antes e depois)"
+      ],
+      "tempo_medio": "2h a 4h"
+    },
+    {
+      "id": "remap-tcu",
+      "nome": "Remap de TCU",
+      "resumo": "Otimização da central da transmissão automática/DSG para trocas mais rápidas, firmes e esportivas.",
+      "beneficios": [
+        "Trocas de marcha mais rápidas e precisas",
+        "Eliminação de delays em reduções e arrancadas",
+        "Ajuste do limitador de torque da transmissão",
+        "Configuração de Launch Control (quando suportado)"
+      ],
+      "tempo_medio": "1h30 a 3h"
+    },
+    {
+      "id": "projetos-customizados",
+      "nome": "Projetos Customizados",
+      "resumo": "Desenvolvimento de acerto personalizado para track day, drift, arrancada e preparações completas com hardware modificado.",
+      "beneficios": [
+        "Acerto sob medida para turbina, bicos, intercooler e escape",
+        "Setup voltado para track day, drift ou competição",
+        "Consultoria técnica de peças e dimensionamento",
+        "Suporte contínuo e telemetria de revisão"
+      ],
+      "tempo_medio": "Sob consulta (1 a 3 dias)"
+    }
+  ],
+  "checklist_pre_remap": [
+    {
+      "item": "Revisão básica em dia",
+      "descricao": "Óleo do motor, filtro de óleo, filtro de ar e velas de ignição dentro do prazo recomendado."
+    },
+    {
+      "item": "Ausência de falhas ativas na ECU",
+      "descricao": "Luz de injeção apagada e sistema sem falhas críticas de sensores, bobinas ou bicos injetores."
+    },
+    {
+      "item": "Combustível de qualidade",
+      "descricao": "Preferencialmente gasolina aditivada/Podium ou etanol de procedência confiável (conforme o mapa escolhido)."
+    },
+    {
+      "item": "Sistema de arrefecimento saudável",
+      "descricao": "Nível de aditivo correto, sem vazamentos ou histórico de superaquecimento."
+    },
+    {
+      "item": "Hardware compatível (Stage 2+)",
+      "descricao": "Para Stage 2, downpipe e filtro esportivo/intake devem estar instalados previamente."
+    }
+  ],
+  "veiculos": [
+    {
+      "id": "vw-jetta-20-tsi",
+      "marca": "Volkswagen",
+      "modelo": "Jetta 2.0 TSI",
+      "anos": "2011 - 2018",
+      "motor": "2.0 TSI EA888 (Turbo)",
+      "combustivel": "Gasolina",
+      "central": "Bosch MED17.5 / Simos 18",
+      "potencia_original_cv": 211,
+      "torque_original_kgfm": 28.6,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 265,
+          "torque_kgfm": 41.0,
+          "requisitos": "Veículo 100% original em bom estado de manutenção.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.800 - R$ 2.200"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 295,
+          "torque_kgfm": 45.5,
+          "requisitos": "Downpipe em inox + filtro esportivo/intake + velas grau mais frio.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.200 - R$ 2.800"
+        },
+        {
+          "stage": "TCU DSG DQ250",
+          "servico": "Remap TCU",
+          "potencia_cv": 211,
+          "torque_kgfm": 28.6,
+          "requisitos": "Câmbio DSG DQ250 com fluido e filtro revisados.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.400 - R$ 1.800"
+        }
+      ]
+    },
+    {
+      "id": "vw-up-tsi",
+      "marca": "Volkswagen",
+      "modelo": "Up! 1.0 TSI",
+      "anos": "2015 - 2021",
+      "motor": "1.0 TSI EA211 (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Bosch MED17.5.21",
+      "potencia_original_cv": 105,
+      "torque_original_kgfm": 16.8,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 130,
+          "torque_kgfm": 22.5,
+          "requisitos": "Veículo original; recomendado abastecer com etanol ou gasolina de alta octanagem.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.400 - R$ 1.700"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 145,
+          "torque_kgfm": 25.0,
+          "requisitos": "Downpipe + filtro inbox ou intake esportivo.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 1.700 - R$ 2.100"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-hb20-tgdi",
+      "marca": "Hyundai",
+      "modelo": "HB20 1.0 TGDI",
+      "anos": "2020 - 2025",
+      "motor": "1.0 Kappa TGDI (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Kefico CPEGD3",
+      "potencia_original_cv": 120,
+      "torque_original_kgfm": 17.5,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 142,
+          "torque_kgfm": 22.0,
+          "requisitos": "Veículo original com manutenção preventiva em dia.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.500 - R$ 1.900"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 152,
+          "torque_kgfm": 24.0,
+          "requisitos": "Downpipe + filtro esportivo inbox.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 1.900 - R$ 2.300"
+        }
+      ]
+    },
+    {
+      "id": "vw-golf-gti-mk7",
+      "marca": "Volkswagen",
+      "modelo": "Golf GTI 2.0 TSI (MK7)",
+      "anos": "2014 - 2019",
+      "motor": "2.0 TSI EA888 Gen3",
+      "combustivel": "Gasolina",
+      "central": "Continental Simos 18.1",
+      "potencia_original_cv": 220,
+      "torque_original_kgfm": 35.7,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 295,
+          "torque_kgfm": 46.0,
+          "requisitos": "Veículo original; gasolina Podium recomendada para ganho máximo.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 2.200 - R$ 2.600"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 325,
+          "torque_kgfm": 51.0,
+          "requisitos": "Downpipe + intake esportivo + velas NGK Racing.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.600 - R$ 3.200"
+        },
+        {
+          "stage": "TCU DSG DQ250",
+          "servico": "Remap TCU",
+          "potencia_cv": 220,
+          "torque_kgfm": 35.7,
+          "requisitos": "Otimização de pressão de embreagem e pontos de troca.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.500 - R$ 1.900"
+        }
+      ]
+    },
+    {
+      "id": "vw-polo-gts-14",
+      "marca": "Volkswagen",
+      "modelo": "Polo GTS 1.4 TSI",
+      "anos": "2020 - 2025",
+      "motor": "1.4 TSI EA211 (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Bosch MED17.5.25",
+      "potencia_original_cv": 150,
+      "torque_original_kgfm": 25.5,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 182,
+          "torque_kgfm": 31.0,
+          "requisitos": "Veículo original.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.600 - R$ 2.000"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 198,
+          "torque_kgfm": 34.0,
+          "requisitos": "Downpipe + filtro esportivo.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 2.000 - R$ 2.400"
+        }
+      ]
+    },
+    {
+      "id": "vw-amarok-v6",
+      "marca": "Volkswagen",
+      "modelo": "Amarok 3.0 V6 TDI",
+      "anos": "2018 - 2025",
+      "motor": "3.0 V6 Turbo Diesel",
+      "combustivel": "Diesel S10",
+      "central": "Bosch EDC17CP54",
+      "potencia_original_cv": 258,
+      "torque_original_kgfm": 59.1,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 315,
+          "torque_kgfm": 70.0,
+          "requisitos": "Veículo original com filtro de combustível S10 em dia.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 2.500 - R$ 3.000"
+        },
+        {
+          "stage": "TCU ZF8HP",
+          "servico": "Remap TCU",
+          "potencia_cv": 258,
+          "torque_kgfm": 59.1,
+          "requisitos": "Calibração da transmissão ZF 8 marchas para suportar o novo torque.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.600 - R$ 2.000"
+        }
+      ]
+    },
+    {
+      "id": "honda-civic-touring-15",
+      "marca": "Honda",
+      "modelo": "Civic Touring 1.5 Turbo",
+      "anos": "2017 - 2021",
+      "motor": "1.5 Earth Dreams Turbo",
+      "combustivel": "Gasolina",
+      "central": "Keihin TC1793",
+      "potencia_original_cv": 173,
+      "torque_original_kgfm": 22.4,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 208,
+          "torque_kgfm": 28.5,
+          "requisitos": "Veículo original; mapa conservador respeitando limite do câmbio CVT.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.800 - R$ 2.200"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 225,
+          "torque_kgfm": 30.5,
+          "requisitos": "Downpipe + intake esportivo.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.300 - R$ 2.700"
+        }
+      ]
+    },
+    {
+      "id": "bmw-320i-g20",
+      "marca": "BMW",
+      "modelo": "320i 2.0 Turbo (G20)",
+      "anos": "2019 - 2024",
+      "motor": "2.0 B48 Turbo Flex",
+      "combustivel": "Flex",
+      "central": "Bosch MG1CS024",
+      "potencia_original_cv": 184,
+      "torque_original_kgfm": 30.6,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 265,
+          "torque_kgfm": 42.0,
+          "requisitos": "Veículo original (verificar necessidade de desbloqueio de central em modelos pós-06/2020).",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 2.800 - R$ 3.500"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 295,
+          "torque_kgfm": 46.5,
+          "requisitos": "Downpipe + filtro esportivo.",
+          "tempo_estimado": "4h",
+          "faixa_valor": "R$ 3.400 - R$ 4.000"
+        },
+        {
+          "stage": "TCU ZF8HP",
+          "servico": "Remap TCU",
+          "potencia_cv": 184,
+          "torque_kgfm": 30.6,
+          "requisitos": "Trocas esportivas mais rápidas e ajuste de torque.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.800 - R$ 2.200"
+        }
+      ]
+    },
+    {
+      "id": "audi-a3-20-tfsi",
+      "marca": "Audi",
+      "modelo": "A3 Sedan 2.0 TFSI",
+      "anos": "2016 - 2020",
+      "motor": "2.0 TFSI EA888 Gen3",
+      "combustivel": "Gasolina",
+      "central": "Continental Simos 18.1",
+      "potencia_original_cv": 220,
+      "torque_original_kgfm": 35.7,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 295,
+          "torque_kgfm": 46.0,
+          "requisitos": "Veículo original com manutenção em dia.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 2.200 - R$ 2.600"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 325,
+          "torque_kgfm": 51.0,
+          "requisitos": "Downpipe + intake esportivo.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.600 - R$ 3.200"
+        }
+      ]
+    },
+    {
+      "id": "toyota-hilux-28",
+      "marca": "Toyota",
+      "modelo": "Hilux 2.8 Turbo Diesel",
+      "anos": "2016 - 2025",
+      "motor": "2.8 1GD-FTV Diesel",
+      "combustivel": "Diesel S10",
+      "central": "Denso Gen3",
+      "potencia_original_cv": 204,
+      "torque_original_kgfm": 50.9,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 250,
+          "torque_kgfm": 60.0,
+          "requisitos": "Veículo original; ganho expressivo em retomadas e reboque.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 2.200 - R$ 2.600"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 270,
+          "torque_kgfm": 64.0,
+          "requisitos": "Downpipe + filtro esportivo (uso fora de estrada / competição).",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.600 - R$ 3.200"
+        }
+      ]
+    }
+  ]
+}
