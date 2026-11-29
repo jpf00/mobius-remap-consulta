@@ -412,6 +412,317 @@
           "faixa_valor": "R$ 2.600 - R$ 3.200"
         }
       ]
+    },
+    {
+      "id": "vw-jetta-gli-20-tsi",
+      "marca": "Volkswagen",
+      "modelo": "Jetta GLI 2.0 TSI",
+      "anos": "2019 - 2025",
+      "motor": "2.0 TSI EA888 Gen3",
+      "combustivel": "Gasolina",
+      "central": "Continental Simos 18.10",
+      "potencia_original_cv": 230,
+      "torque_original_kgfm": 35.7,
+      "suporta_tcu": true,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 300,
+          "torque_kgfm": 47.0,
+          "requisitos": "Veículo original; gasolina de alta octanagem recomendada.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 2.400 - R$ 2.900"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 330,
+          "torque_kgfm": 51.5,
+          "requisitos": "Downpipe em inox + intake esportivo + velas grau mais frio.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.800 - R$ 3.400"
+        },
+        {
+          "stage": "TCU DSG DQ381",
+          "servico": "Remap TCU",
+          "potencia_cv": 230,
+          "torque_kgfm": 35.7,
+          "requisitos": "Calibração da transmissão DSG 7 marchas para maior pressão de embreagem e trocas mais rápidas.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.700 - R$ 2.100"
+        }
+      ]
+    },
+    {
+      "id": "vw-nivus-200-tsi",
+      "marca": "Volkswagen",
+      "modelo": "Nivus / T-Cross 1.0 200 TSI",
+      "anos": "2020 - 2025",
+      "motor": "1.0 TSI EA211 (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Bosch MED17.5.25",
+      "potencia_original_cv": 128,
+      "torque_original_kgfm": 20.4,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 152,
+          "torque_kgfm": 25.0,
+          "requisitos": "Veículo original com manutenção preventiva em dia.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.500 - R$ 1.800"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 165,
+          "torque_kgfm": 27.5,
+          "requisitos": "Downpipe + filtro esportivo inbox ou intake.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 1.800 - R$ 2.200"
+        }
+      ]
+    },
+    {
+      "id": "fiat-pulse-abarth-t270",
+      "marca": "Fiat",
+      "modelo": "Pulse Abarth 1.3 T270",
+      "anos": "2022 - 2025",
+      "motor": "1.3 GSE T270 (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Marelli 11GF",
+      "potencia_original_cv": 185,
+      "torque_original_kgfm": 27.5,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 215,
+          "torque_kgfm": 33.5,
+          "requisitos": "Veículo original; ganho expressivo no modo Poison.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.900 - R$ 2.300"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 230,
+          "torque_kgfm": 36.0,
+          "requisitos": "Downpipe + filtro esportivo/intake.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.300 - R$ 2.800"
+        }
+      ]
+    },
+    {
+      "id": "jeep-compass-t270",
+      "marca": "Jeep",
+      "modelo": "Compass 1.3 T270 Turbo",
+      "anos": "2022 - 2025",
+      "motor": "1.3 GSE T270 (Turbo Flex)",
+      "combustivel": "Flex",
+      "central": "Marelli 11GF",
+      "potencia_original_cv": 185,
+      "torque_original_kgfm": 27.5,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 215,
+          "torque_kgfm": 33.5,
+          "requisitos": "Veículo original; melhora significativa em retomadas e resposta do pedal.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.900 - R$ 2.300"
+        }
+      ]
+    },
+    {
+      "id": "chevrolet-cruze-14-turbo",
+      "marca": "Chevrolet",
+      "modelo": "Cruze 1.4 Turbo",
+      "anos": "2017 - 2023",
+      "motor": "1.4 Ecotec Turbo Flex",
+      "combustivel": "Flex",
+      "central": "ACDelco E80",
+      "potencia_original_cv": 153,
+      "torque_original_kgfm": 24.5,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 185,
+          "torque_kgfm": 30.0,
+          "requisitos": "Veículo original com velas e bobinas revisadas.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.600 - R$ 2.000"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 200,
+          "torque_kgfm": 32.5,
+          "requisitos": "Downpipe + filtro esportivo inbox/intake.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.000 - R$ 2.400"
+        }
+      ]
+    },
+    {
+      "id": "chevrolet-onix-10-turbo",
+      "marca": "Chevrolet",
+      "modelo": "Onix 1.0 Turbo",
+      "anos": "2020 - 2025",
+      "motor": "1.0 CSS Prime Turbo Flex",
+      "combustivel": "Flex",
+      "central": "ACDelco E90",
+      "potencia_original_cv": 116,
+      "torque_original_kgfm": 16.8,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 140,
+          "torque_kgfm": 21.5,
+          "requisitos": "Veículo original com óleo Dexos 1 Gen3 e revisão em dia.",
+          "tempo_estimado": "2h",
+          "faixa_valor": "R$ 1.400 - R$ 1.700"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 150,
+          "torque_kgfm": 23.0,
+          "requisitos": "Downpipe + filtro esportivo.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 1.700 - R$ 2.100"
+        }
+      ]
+    },
+    {
+      "id": "ford-ranger-32-diesel",
+      "marca": "Ford",
+      "modelo": "Ranger 3.2 Turbo Diesel",
+      "anos": "2013 - 2023",
+      "motor": "3.2 Duratorq 5 cilindros",
+      "combustivel": "Diesel S10",
+      "central": "Continental SID208 / SID209",
+      "potencia_original_cv": 200,
+      "torque_original_kgfm": 47.9,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 245,
+          "torque_kgfm": 58.0,
+          "requisitos": "Veículo original com filtro de diesel S10 em dia.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 2.100 - R$ 2.500"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 265,
+          "torque_kgfm": 62.0,
+          "requisitos": "Downpipe + filtro esportivo (uso fora de estrada / competição).",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.500 - R$ 3.000"
+        }
+      ]
+    },
+    {
+      "id": "mercedes-c180-w205",
+      "marca": "Mercedes-Benz",
+      "modelo": "C180 1.6 Turbo (W205)",
+      "anos": "2015 - 2020",
+      "motor": "1.6 M274 Turbo Flex",
+      "combustivel": "Flex",
+      "central": "Bosch MED17.7.2",
+      "potencia_original_cv": 156,
+      "torque_original_kgfm": 25.5,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 192,
+          "torque_kgfm": 32.0,
+          "requisitos": "Veículo original com manutenção preventiva em dia.",
+          "tempo_estimado": "3h",
+          "faixa_valor": "R$ 2.400 - R$ 2.900"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 205,
+          "torque_kgfm": 34.5,
+          "requisitos": "Downpipe + filtro esportivo.",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.800 - R$ 3.400"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-lancer-20",
+      "marca": "Mitsubishi",
+      "modelo": "Lancer 2.0 Aspirado (GT / HL)",
+      "anos": "2012 - 2019",
+      "motor": "2.0 MIVEC 16V Aspirado",
+      "combustivel": "Gasolina",
+      "central": "Mitsubishi MH8106F",
+      "potencia_original_cv": 160,
+      "torque_original_kgfm": 20.1,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 174,
+          "torque_kgfm": 22.0,
+          "requisitos": "Otimização de ponto de ignição, resposta de acelerador e mistura (recomendado filtro esportivo).",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 1.300 - R$ 1.600"
+        }
+      ]
+    },
+    {
+      "id": "toyota-sw4-28-diesel",
+      "marca": "Toyota",
+      "modelo": "SW4 2.8 Turbo Diesel",
+      "anos": "2016 - 2025",
+      "motor": "2.8 1GD-FTV Diesel",
+      "combustivel": "Diesel S10",
+      "central": "Denso Gen3",
+      "potencia_original_cv": 204,
+      "torque_original_kgfm": 50.9,
+      "suporta_tcu": false,
+      "stages": [
+        {
+          "stage": "Stage 1",
+          "servico": "Remap ECU",
+          "potencia_cv": 250,
+          "torque_kgfm": 60.0,
+          "requisitos": "Veículo original; elimina delay de acelerador e melhora retomadas em rodovia.",
+          "tempo_estimado": "2h30",
+          "faixa_valor": "R$ 2.300 - R$ 2.700"
+        },
+        {
+          "stage": "Stage 2",
+          "servico": "Remap ECU",
+          "potencia_cv": 270,
+          "torque_kgfm": 64.0,
+          "requisitos": "Downpipe + filtro esportivo (uso fora de estrada / competição).",
+          "tempo_estimado": "3h30",
+          "faixa_valor": "R$ 2.700 - R$ 3.300"
+        }
+      ]
     }
   ]
 }

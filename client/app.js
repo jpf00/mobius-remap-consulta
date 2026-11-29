@@ -7,7 +7,6 @@ const elStatus = document.getElementById('badge-status');
 const elTls = document.getElementById('badge-tls');
 const elAuth = document.getElementById('badge-auth');
 const elLatency = document.getElementById('badge-latency');
-const elFeedback = document.getElementById('security-feedback');
 const elGridVeiculos = document.getElementById('grid-veiculos');
 const elContador = document.getElementById('contador-resultados');
 const elSelectMarca = document.getElementById('select-marca');
@@ -169,14 +168,55 @@ function renderizarVeiculos(veiculos) {
   });
 }
 
-async function consultarVeiculos() {
-  const params = new URLSearchParams();
-  if (elInputBusca.value.trim()) params.set('busca', elInputBusca.value.trim());
-  if (elSelectMarca.value) params.set('marca', elSelectMarca.value);
-  if (elSelectServico.value) params.set('servico', elSelectServico.value);
+function renderizarEstadoInicial() {
+  elGridVeiculos.innerHTML = '';
+  elContador.textContent =
+    'Digite o modelo do seu veículo ou escolha uma marca/serviço acima para iniciar a consulta.';
 
-  const query = params.toString() ? `?${params.toString()}` : '';
-  const dados = await apiGet(`/api/veiculos${query}`);
+  const box = criarEl('div', 'empty-state');
+  box.appendChild(criarEl('h3', '', 'Pesquise seu veículo para consultar os ganhos de remap'));
+  box.appendChild(
+    criarEl(
+      'p',
+      '',
+      'As consultas são enviadas em tempo real ao servidor seguro da Mobius Motorsports. Experimente buscar ou escolher um modelo popular abaixo:'
+    )
+  );
+
+  const sugestoes = ['Jetta', 'Up!', 'HB20', 'Golf GTI', 'BMW 320i', 'Civic', 'Pulse Abarth', 'Hilux'];
+  const chips = criarEl('div', 'quick-chips');
+  sugestoes.forEach((termo) => {
+    const btn = criarEl('button', 'chip-btn', termo);
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      elInputBusca.value = termo;
+      elSelectMarca.value = '';
+      elSelectServico.value = '';
+      consultarVeiculos();
+    });
+    chips.appendChild(btn);
+  });
+
+  box.appendChild(chips);
+  elGridVeiculos.appendChild(box);
+}
+
+async function consultarVeiculos() {
+  const busca = elInputBusca.value.trim();
+  const marca = elSelectMarca.value;
+  const servico = elSelectServico.value;
+
+  if (!busca && !marca && !servico) {
+    renderizarEstadoInicial();
+    return;
+  }
+
+  const params = new URLSearchParams();
+  if (busca) params.set('busca', busca);
+  if (marca) params.set('marca', marca);
+  if (servico) params.set('servico', servico);
+
+  const dados = await apiGet(`/api/veiculos?${params.toString()}`);
   renderizarVeiculos(dados.veiculos);
 }
 
@@ -253,14 +293,6 @@ async function carregarChecklist() {
   });
 }
 
-async function testarBloqueioSemToken() {
-  const resp = await fetch('/api/veiculos');
-  const corpo = await resp.json();
-  elFeedback.textContent = `Teste de segurança: requisição sem token bloqueada pelo servidor com HTTP ${resp.status} — "${corpo.erro} (${corpo.detalhe})"`;
-  elFeedback.classList.remove('hidden');
-  elFeedback.classList.add('is-blocked');
-}
-
 function configurarEventos() {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -288,10 +320,8 @@ function configurarEventos() {
     elInputBusca.value = '';
     elSelectMarca.value = '';
     elSelectServico.value = '';
-    consultarVeiculos();
+    renderizarEstadoInicial();
   });
-
-  document.getElementById('btn-test-401').addEventListener('click', testarBloqueioSemToken);
 
   document.getElementById('btn-fechar-modal').addEventListener('click', () => {
     elModalOverlay.classList.add('hidden');
@@ -311,7 +341,8 @@ async function iniciar() {
   try {
     await autenticarSessao();
     await carregarStatusEInstituicao();
-    await Promise.all([consultarVeiculos(), carregarServicos(), carregarChecklist()]);
+    renderizarEstadoInicial();
+    await Promise.all([carregarServicos(), carregarChecklist()]);
   } catch (err) {
     elStatus.textContent = 'Erro ao conectar ao servidor HTTPS';
     elStatus.classList.remove('badge-ok');

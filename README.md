@@ -22,7 +22,7 @@ Uma aplicação web leve com **arquitetura cliente-servidor** rodando localmente
 - **Cliente (`client/`):**
   - Interface web responsiva (HTML, CSS e JavaScript puro) com a identidade visual da Mobius Motorsports.
   - Autentica-se via token assinado e realiza consultas assíncronas (`fetch`) ao servidor HTTPS.
-  - Exibe status da conexão segura em tempo real e inclui botão para demonstrar o bloqueio (`HTTP 401`) de requisições sem token.
+  - Exibe status da conexão segura em tempo real na barra superior.
 
 ---
 
